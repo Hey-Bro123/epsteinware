@@ -2,9 +2,13 @@
 --!nolint DeprecatedApi
 
 local GetEnv = getgenv or getfenv
+if not GetEnv().EPSTEINWARE_reqcache then
+	GetEnv().EPSTEINWARE_reqcache = {
+		ret = {},
+		err = {}
+	}
+end
 local function load(ins:Instance)
-	local reqcache = {}
-	local errcache = {}
 
 	local function loadscript(scr)
 		local key = game:GetService("HttpService"):GenerateGUID()
@@ -109,7 +113,10 @@ local function load(ins:Instance)
 		return loadit()
 	end
 
-	GetEnv().requireEPSTEINWARE = function(mod)
+	if not GetEnv().requireEPSTEINWARE then
+		GetEnv().requireEPSTEINWARE = function(mod)
+		local errcache = GetEnv().EPSTEINWARE_reqcache.err
+		local reqcache = GetEnv().EPSTEINWARE_reqcache.ret
 		assert(mod,"Attempted to call require with invalid argument(s).")
 		local to = typeof(mod)
 		assert(to == "number" or to == "Instance","Attempted to call require with invalid argument(s).")
@@ -132,6 +139,7 @@ local function load(ins:Instance)
 		else
 			error("require(assetId) cannot be called from a client.  assetId = "..tostring(mod))
 		end
+	end
 	end
 
 	local loaded = {}
