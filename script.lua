@@ -15,7 +15,6 @@ local function load(ins:Instance)
 		local INI = [[
             local GetEnv = getgenv or getfenv
 			local things = GetEnv()[']]..key..[[']
-			local require = GetEnv().requireEPSTEINWARE
 			local script = things.script
 		]]
 		local things = {
@@ -90,6 +89,7 @@ local function load(ins:Instance)
         local retvals
         local M = coroutine.create(function()
             retvals = {(function()
+			
     ]] .. scr.Source .. [[
             end)()}
         end)
@@ -113,16 +113,17 @@ local function load(ins:Instance)
 		return loadit()
 	end
 
-	if not GetEnv().requireEPSTEINWARE then
-		GetEnv().requireEPSTEINWARE = function(mod)
+	if not GetEnv().EPSTEINWARE_reqcache then
+		local realRequire = require
+		GetEnv().require = function(mod)
 		local errcache = GetEnv().EPSTEINWARE_reqcache.err
 		local reqcache = GetEnv().EPSTEINWARE_reqcache.ret
 		assert(mod,"Attempted to call require with invalid argument(s).")
 		local to = typeof(mod)
 		assert(to == "number" or to == "Instance","Attempted to call require with invalid argument(s).")
 		if to == "Instance" then
-			assert(mod:IsA"ModuleScript","Attempted to call require with invalid argument(s).")
-			if not reqcache[mod] then
+				assert(mod:IsA"ModuleScript","Attempted to call require with invalid argument(s).")
+				if mod.Source == "" then return realRequire(mod) end -- has bytecode
 				local s,res = pcall(function()
 					return {loadscript(mod)()}
 				end)
