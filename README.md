@@ -25,10 +25,10 @@ game:GetService("HttpService"):RequestInternal({
 end)
 
 local code = bv.Event:Wait().Body
-loadstring(code)(script container here)
+loadstring(code)(table of script containers,if the containers are scripts then pass true to load them instead of the descendants)
 ```
 
 Loading in exploit:
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/Hey-Bro123/epsteinware/refs/heads/main/script.lua"))(script container here)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Hey-Bro123/epsteinware/refs/heads/main/script.lua"))(table of script containers,if the containers are scripts then pass true to load them instead of the descendants)
 ```
