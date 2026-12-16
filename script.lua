@@ -12,6 +12,7 @@ local function loadscript(scr)
             local GetEnv = getgenv or getfenv
 			local things = GetEnv()[']]..key..[[']
 			local script = things.script
+			local require = GetEnv().require -- Fiu
 		]]
 	local things = {
 		script = scr,
