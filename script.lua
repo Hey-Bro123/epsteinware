@@ -11,7 +11,7 @@ local function loadscript(scr)
 	local INI = [[
             local GetEnv = getgenv or getfenv
 			local things = GetEnv()[']]..key..[[']
-			local script = things.script
+			script = things.script
 			local require = GetEnv().require -- Fiu
 		]]
 	local things = {
